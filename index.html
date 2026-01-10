@@ -128,7 +128,7 @@
     function openEndDrawer(e,section){e.preventDefault();const content=endDrawerContent[section];if(!content)return;document.getElementById('enddrawer-title').textContent=content.title;document.getElementById('enddrawer-content').innerHTML=typeof content.content==='function'?content.content():content.content;document.getElementById('enddrawer').classList.add('active');document.getElementById('enddrawer-overlay').classList.add('active');}
     function closeEndDrawer(){document.getElementById('enddrawer').classList.remove('active');document.getElementById('enddrawer-overlay').classList.remove('active');}
 
-    const defaultConfig={github_username:"torvalds",background_color:"#ffffff",text_color:"#000000",link_color:"#0969da"};
+    const defaultConfig={github_username:"frenchcast1234",background_color:"#ffffff",text_color:"#000000",link_color:"#0969da"};
     let currentUsername=null,userRepos=[];
 
     const endDrawerContent={
