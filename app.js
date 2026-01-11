@@ -54,13 +54,24 @@ function toggleTheme() {
 
 let userRepos = [];
 
-function renderCard(title, meta) {
-    return `
-        <div class="card">
-            <div class="card-title">${title}</div>
-            <div class="card-meta">${meta}</div>
-        </div>
-    `;
+function renderCard(title, meta, url) {
+    if (url) {
+        return `
+            <a href="${url}" target="_blank" class="card-link">
+                <div class="card">
+                    <div class="card-title">${title}</div>
+                    <div class="card-meta">${meta}</div>
+                </div>
+            </a>
+        `;
+    } else {
+        return `
+            <div class="card">
+                <div class="card-title">${title}</div>
+                <div class="card-meta">${meta}</div>
+            </div>
+        `;
+    }
 }
 
 const endDrawerContent = {
@@ -86,17 +97,16 @@ const endDrawerContent = {
                     )
                     .join('')
     },
-
     other: {
         title: 'Autres',
         content: () =>
             [
-                { title: 'Jeux indépendants', meta: 'Prototypes et concepts originaux' },
-                { title: 'Site personnel', meta: 'En cours de développement' },
-                { title: 'Expériences JavaScript', meta: 'Canvas, animations, UI' }
+                { title: 'Jeux indépendants', meta: 'Prototypes et concepts originaux', url: 'https://example.com/games' },
+                { title: 'Site personnel', meta: 'En cours de développement', url: 'https://example.com' },
+                { title: 'Expériences JavaScript', meta: 'Canvas, animations, UI', url: 'https://example.com/js' }
             ]
-                .map(item => renderCard(item.title, item.meta))
-                .join('')
+            .map(item => renderCard(item.title, item.meta, item.url))
+            .join('')
     }
 };
 
