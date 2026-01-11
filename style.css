@@ -145,6 +145,12 @@ body {
     opacity: 0.7;
 }
 
+.card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
 /* ================= Main ================= */
 
 #app-wrapper {
