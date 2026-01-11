@@ -1,14 +1,18 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>frenchcast1234 - GitHub</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap"
+        rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
@@ -22,6 +26,7 @@
             <h2>Menu</h2>
             <button onclick="closeDrawer()">✕</button>
         </header>
+
         <nav>
             <a href="#" onclick="openEndDrawer(event, 'about')">À propos</a>
             <a href="#" onclick="openEndDrawer(event, 'projects')">Projets GitHub</a>
@@ -36,7 +41,9 @@
             <h2 id="enddrawer-title">Détails</h2>
             <button onclick="closeEndDrawer()">✕</button>
         </header>
+
         <div id="enddrawer-content" class="content"></div>
+
         <footer>
             <button onclick="closeEndDrawer()">Fermer</button>
         </footer>
@@ -45,13 +52,17 @@
     <!-- Main -->
     <main id="app-wrapper">
         <button id="menu-btn" onclick="openDrawer()">☰</button>
+
         <section id="profile" class="fade-in">
             <h1 id="name"></h1>
             <p id="bio"></p>
+
             <div id="stats"></div>
+
             <a id="github-link" target="_blank">Voir le profil →</a>
         </section>
     </main>
+
     <script src="app.js"></script>
 </body>
 </html>
