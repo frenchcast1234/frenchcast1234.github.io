@@ -33,9 +33,35 @@ function closeEndDrawer() {
     document.getElementById('enddrawer-overlay').classList.remove('active');
 }
 
+/* ================= Dark Mode ================= */
+
+function toggleTheme() {
+    document.body.classList.toggle('dark');
+    localStorage.setItem(
+        'theme',
+        document.body.classList.contains('dark') ? 'dark' : 'light'
+    );
+}
+
+(function initTheme() {
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') {
+        document.body.classList.add('dark');
+    }
+})();
+
 /* ================= Content ================= */
 
 let userRepos = [];
+
+function renderCard(title, meta) {
+    return `
+        <div class="card">
+            <div class="card-title">${title}</div>
+            <div class="card-meta">${meta}</div>
+        </div>
+    `;
+}
 
 const endDrawerContent = {
     about: {
@@ -44,23 +70,33 @@ const endDrawerContent = {
             <p>Développeur passionné par la création de jeux vidéo.</p>
         `
     },
+
     projects: {
-        title: 'Projets',
+        title: 'Projets GitHub',
         content: () =>
             userRepos.length === 0
                 ? '<p>Aucun projet trouvé</p>'
                 : userRepos
                     .slice(0, 10)
-                    .map(repo => `<p>${repo.name}</p>`)
+                    .map(repo =>
+                        renderCard(
+                            repo.name,
+                            `${repo.language || 'Inconnu'} • ⭐ ${repo.stargazers_count}`
+                        )
+                    )
                     .join('')
     },
+
     other: {
         title: 'Autres',
-        content: `
-            <p>Site personnel en cours</p>
-            <p>Jeux indépendants</p>
-            <p>Expérimentations JavaScript</p>
-        `
+        content: () =>
+            [
+                { title: 'Jeux indépendants', meta: 'Prototypes et concepts originaux' },
+                { title: 'Site personnel', meta: 'En cours de développement' },
+                { title: 'Expériences JavaScript', meta: 'Canvas, animations, UI' }
+            ]
+                .map(item => renderCard(item.title, item.meta))
+                .join('')
     }
 };
 
