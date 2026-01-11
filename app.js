@@ -53,6 +53,14 @@ const endDrawerContent = {
                     .slice(0, 10)
                     .map(repo => `<p>${repo.name}</p>`)
                     .join('')
+    },
+    other: {
+        title: 'Autres',
+        content: `
+            <p>Site personnel en cours</p>
+            <p>Jeux indépendants</p>
+            <p>Expérimentations JavaScript</p>
+        `
     }
 };
 
