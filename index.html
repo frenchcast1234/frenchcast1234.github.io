@@ -1382,20 +1382,14 @@
             }
 
             async function fetchGitHubProfile() {
-                const username = 'frenchcast1234'; // Remplacez par votre nom d'utilisateur GitHub
-                const token = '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'; // Token GitHub pour l'authentification
+                const username = 'frenchcast1234'; // Nom d'utilisateur GitHub
                 const profileUrl = `https://api.github.com/users/${username}`;
                 const reposUrl = `https://api.github.com/users/${username}/repos`;
                 const starredUrl = `https://api.github.com/users/${username}/starred`;
-    
-                const headers = {
-                    'Authorization': `token ${token}`,
-                    'Accept': 'application/vnd.github.v3+json'
-                };
-    
+
                 try {
-                    // Récupérer le profil
-                    const profileResponse = await fetch(profileUrl, { headers });
+                    // Récupérer le profil public
+                    const profileResponse = await fetch(profileUrl);
                     if (!profileResponse.ok) {
                         console.error(`Erreur API GitHub: ${profileResponse.status} ${profileResponse.statusText}`);
                         console.error(`URL: ${profileUrl}`);
@@ -1404,18 +1398,25 @@
                     const profileData = await profileResponse.json();
                     console.log('Profil GitHub reçu:', profileData);
                     displayProfile(profileData);
-                    
-                    // Récupérer les repos
-                    const reposResponse = await fetch(reposUrl, { headers });
-                    if (!reposResponse.ok) throw new Error('Erreur repos');
+
+                    // Récupérer les repos publics
+                    const reposResponse = await fetch(`${reposUrl}?sort=updated&per_page=100`);
+                    if (!reposResponse.ok) {
+                        console.error(`Erreur API GitHub: ${reposResponse.status}`);
+                        throw new Error('Erreur repos');
+                    }
                     const reposData = await reposResponse.json();
                     displayRepos(reposData);
-                    
-                    // Récupérer les repos starred
-                    const starredResponse = await fetch(starredUrl, { headers });
-                    if (!starredResponse.ok) throw new Error('Erreur starred');
+
+                    // Récupérer les repos starred publics
+                    const starredResponse = await fetch(`${starredUrl}?per_page=100`);
+                    if (!starredResponse.ok) {
+                        console.error(`Erreur API GitHub: ${starredResponse.status}`);
+                        throw new Error('Erreur starred');
+                    }
                     const starredData = await starredResponse.json();
                     displayStarred(starredData);
+
                 } catch (error) {
                     console.error('Erreur GitHub:', error);
                 }
