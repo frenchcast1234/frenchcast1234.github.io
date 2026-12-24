@@ -1,0 +1,42 @@
+html, body {
+    height: 100vh;
+    width: 100vw;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: black;
+    font-family: monospace;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+h1 {
+    font-size: 4.5rem;
+}
+
+h3 {
+    font-size: 2.5rem;
+}
+
+.divider {
+    width: 200px;
+    height: 3px;
+    background-color: white;
+}
+
+#infos {
+    font-size: 1.2rem;
+}
+
+#infos > a:link {
+    color: white;
+}
+
+#infos > a:visited {
+    color: white;
+}
